@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 470" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#0d9488"/><stop offset="100%" style="stop-color:#0891b2"/></linearGradient>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="750" height="470" fill="#f8fafc" rx="12"/>
+  <rect x="235" y="10" width="280" height="28" rx="8" fill="url(#hg)"/>
+  <text x="375" y="29" text-anchor="middle" fill="white" font-size="12" font-weight="bold">mcp-project — Project Management</text>
+
+  <!-- client -->
+  <rect x="275" y="48" width="200" height="32" rx="8" fill="#0891b2"/>
+  <text x="375" y="68" text-anchor="middle" fill="white" font-size="10" font-weight="bold">MCP Client / Agent</text>
+  <line x1="375" y1="80" x2="375" y2="98" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- tool groups -->
+  <rect x="40" y="102" width="670" height="120" rx="10" fill="white" stroke="#0d9488" stroke-width="2"/>
+  <rect x="40" y="102" width="670" height="22" rx="10" fill="url(#hg)"/>
+  <text x="375" y="117" text-anchor="middle" fill="white" font-size="10" font-weight="bold">27 Tools</text>
+
+  <rect x="55" y="134" width="150" height="78" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+  <text x="130" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#155e75">Projects (5)</text>
+  <text x="130" y="166" text-anchor="middle" font-size="7" fill="#0e7490">create · get · list</text>
+  <text x="130" y="178" text-anchor="middle" font-size="7" fill="#0e7490">set_status* · add_member</text>
+
+  <rect x="215" y="134" width="180" height="78" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="305" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#115e59">Tasks / Work Items (10)</text>
+  <text x="305" y="166" text-anchor="middle" font-size="7" fill="#0f766e">create · update · transition*</text>
+  <text x="305" y="178" text-anchor="middle" font-size="7" fill="#0f766e">assign · labels · dependency</text>
+  <text x="305" y="190" text-anchor="middle" font-size="7" fill="#0f766e">comment · log_time · search</text>
+
+  <rect x="405" y="134" width="140" height="78" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+  <text x="475" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#155e75">Sprints (4)</text>
+  <text x="475" y="166" text-anchor="middle" font-size="7" fill="#0e7490">create · set_status*</text>
+  <text x="475" y="178" text-anchor="middle" font-size="7" fill="#0e7490">assign · list</text>
+  <text x="475" y="196" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#155e75">Milestones (4)</text>
+
+  <rect x="555" y="134" width="140" height="78" rx="8" fill="#fef9c3" stroke="#fde047"/>
+  <text x="625" y="150" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#854d0e">Reporting (4)</text>
+  <text x="625" y="166" text-anchor="middle" font-size="7" fill="#a16207">progress · sprint_report</text>
+  <text x="625" y="178" text-anchor="middle" font-size="7" fill="#a16207">critical_path</text>
+  <text x="625" y="190" text-anchor="middle" font-size="7" fill="#a16207">workload</text>
+
+  <line x1="375" y1="222" x2="375" y2="240" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- workflow -->
+  <rect x="100" y="244" width="550" height="60" rx="10" fill="#faf5ff" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="375" y="261" text-anchor="middle" font-size="9" font-weight="bold" fill="#6b21a8">Task Workflow (validated transitions + blocker-aware)</text>
+  <text x="375" y="280" text-anchor="middle" font-size="8" fill="#7c3aed">backlog → todo → in_progress → in_review → done   ·   blocked   ·   cancelled</text>
+  <text x="375" y="295" text-anchor="middle" font-size="7" fill="#9333ea">cannot start/finish while a blocked_by task is open · dependency cycles rejected</text>
+  <line x1="375" y1="304" x2="375" y2="322" stroke="#64748b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- store -->
+  <rect x="100" y="326" width="550" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="375" y="345" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">ProjectStore (in-memory, Mutex-guarded · fictitious data)</text>
+  <rect x="130" y="356" width="120" height="32" rx="6" fill="white" stroke="#93c5fd"/>
+  <text x="190" y="376" text-anchor="middle" font-size="8" fill="#1e40af">projects · tasks</text>
+  <rect x="265" y="356" width="120" height="32" rx="6" fill="white" stroke="#93c5fd"/>
+  <text x="325" y="376" text-anchor="middle" font-size="8" fill="#1e40af">sprints · milestones</text>
+  <rect x="400" y="356" width="120" height="32" rx="6" fill="white" stroke="#93c5fd"/>
+  <text x="460" y="372" text-anchor="middle" font-size="8" fill="#1e40af">dependency graph</text>
+  <text x="460" y="383" text-anchor="middle" font-size="6.5" fill="#6b7280">cycle detection</text>
+  <rect x="535" y="356" width="90" height="32" rx="6" fill="white" stroke="#93c5fd"/>
+  <text x="580" y="376" text-anchor="middle" font-size="8" fill="#1e40af">time logs</text>
+
+  <!-- footer -->
+  <rect x="100" y="410" width="550" height="36" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="375" y="432" text-anchor="middle" font-size="7.5" fill="#b45309">* gated status-change writes require approval in production · reads/reports are read_only · HealthCheck + manifest</text>
+</svg>
