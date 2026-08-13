@@ -1,200 +1,200 @@
 server_id = "mcp_project"
-display_name = "Project Management"
+display_name = "Project"
 version = "1.0.0"
 domain = "operations"
-sdk_version = "0.1.0"
+sdk_version = "0.2.0"
 risk_level = "medium"
 writes_allowed = "gated"
 transports = ["stdio"]
 credentials = []
-governance_gates = []
+governance_gates = ["mrtr_approval"]
 environments = ["development", "staging", "production"]
 
 [[tools]]
 name = "create_project"
-description = "Create a project with a KEY, name, lead, and members"
+description = "Create a project with a short KEY (used as the task-id prefix), name, lead, and members."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_project"
-description = "Get a project's details"
+description = "Get a project's details."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_projects"
-description = "List projects, optionally by status"
+description = "List projects, optionally filtered by status."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_project_status"
-description = "Change a project's status"
+description = "Change a project's status (planning/active/on_hold/completed/archived). Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "add_member"
-description = "Add a member to a project"
+description = "Add a member to a project."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "create_task"
-description = "Create a work item (epic/story/task/bug/subtask)"
+description = "Create a work item (epic/story/task/bug/subtask). Returns a task id keyed by the project (e.g. APOLLO-12)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "get_task"
-description = "Get a task's full detail"
+description = "Get a task's full detail including dependencies, comments, and time logs."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "search_tasks"
-description = "Search tasks by project, text, status, assignee, type, sprint, or label"
+description = "Search tasks by project, free text, status, assignee, type, sprint, or label."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "update_task"
-description = "Update task fields"
+description = "Update task fields (title, description, priority, assignee, estimate, due_date)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "transition_task"
-description = "Transition a task through its workflow (enforces valid transitions and dependency blocks)"
+description = "Transition a task through its workflow (backlog→todo→in_progress→in_review→done, plus blocked/cancelled). Enforces valid transitions and blocks done/in-progress while unfinished blockers remain. Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "assign_task"
-description = "Assign or unassign a task"
+description = "Assign or unassign a task (pass null assignee to unassign)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_labels"
-description = "Set a task's labels"
+description = "Set a task's labels (replaces the existing set)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_dependency"
-description = "Add a dependency between tasks (rejects cycles)"
+description = "Add a dependency between tasks (blocked_by | blocks | relates_to). Rejects self-links and cycles."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "add_comment"
-description = "Add a comment to a task"
+description = "Add a comment to a task."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "log_time"
-description = "Log time (hours) against a task"
+description = "Log time (hours) against a task."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "create_sprint"
-description = "Create a sprint/iteration in a project"
+description = "Create a sprint/iteration in a project."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_sprint_status"
-description = "Change a sprint's status"
+description = "Change a sprint's status (planned/active/closed). Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "assign_to_sprint"
-description = "Add or remove a task from a sprint"
+description = "Add or remove a task from a sprint (pass null sprint_id to remove from sprint / move to backlog)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_sprints"
-description = "List sprints in a project"
+description = "List sprints in a project."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "create_milestone"
-description = "Create a milestone in a project"
+description = "Create a milestone in a project."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "set_milestone_status"
-description = "Change a milestone's status"
+description = "Change a milestone's status (open/reached/missed). Gated."
 risk_class = "internal_write"
 requires_approval = true
 credential_bindings = []
 
 [[tools]]
 name = "assign_to_milestone"
-description = "Attach or detach a task from a milestone"
+description = "Attach or detach a task from a milestone (pass null milestone_id to detach)."
 risk_class = "internal_write"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "list_milestones"
-description = "List milestones in a project"
+description = "List milestones in a project."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "project_progress"
-description = "Project progress report (status counts, completion %, points, hours)"
+description = "Project progress report: task counts by status, completion %, story points done/total, and hours logged."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "sprint_report"
-description = "Sprint report with burndown inputs"
+description = "Sprint report: scope, completed count, and story points completed/remaining (burndown inputs)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "critical_path"
-description = "Longest blocked_by dependency chain (schedule-risk proxy)"
+description = "Critical path: the longest chain of blocked_by dependencies in the project (a schedule-risk proxy)."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
 
 [[tools]]
 name = "workload"
-description = "Open/done tasks and points per assignee"
+description = "Workload report: open/done task counts and story points per assignee for a project."
 risk_class = "read_only"
 requires_approval = false
 credential_bindings = []
