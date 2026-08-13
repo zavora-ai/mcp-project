@@ -128,7 +128,7 @@ pub struct AssignMilestoneInput { pub task_id: String, pub milestone_id: Option<
 #[derive(Clone)]
 pub struct ProjectServer { pub store: Arc<ProjectStore> }
 
-#[tool_router(server_handler)]
+#[tool_router]
 impl ProjectServer {
     // ── projects ───────────────────────────────────────────────────────────
 
@@ -351,4 +351,11 @@ impl HealthCheck for ProjectServer {
     async fn check_health(&self) -> HealthStatus {
         HealthStatus { healthy: true, message: Some("operational".into()), latency_ms: Some(1) }
     }
+}
+
+adk_mcp_sdk::mcp_2026_server! {
+    server: ProjectServer,
+    task_tools: ["create_task", "search_tasks", "update_task", "transition_task", "assign_task"],
+    approval_tools: ["set_project_status", "transition_task", "set_sprint_status", "set_milestone_status"],
+    cache_ttl_ms: 60_000,
 }
